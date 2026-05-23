@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html class="light" lang="uk">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>STUDIO — Photography</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "secondary-fixed": "#e2e3e1",
+        "secondary-container": "#e2e3e1",
+        "on-tertiary-fixed": "#1d1c13",
+        "surface-container": "#efeded",
+        "surface-tint": "#5f5e5e",
+        "on-secondary-fixed": "#1a1c1b",
+        "primary": "#000000",
+        "surface-dim": "#dbd9d9",
+        "on-secondary-fixed-variant": "#454746",
+        "on-primary-container": "#858383",
+        "primary-fixed-dim": "#c8c6c5",
+        "on-primary-fixed-variant": "#474746",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#f5f3f3",
+        "surface-variant": "#e4e2e2",
+        "secondary-fixed-dim": "#c6c7c5",
+        "on-tertiary-container": "#878478",
+        "error-container": "#ffdad6",
+        "outline": "#747878",
+        "on-surface": "#1b1c1c",
+        "secondary": "#5d5f5d",
+        "surface-container-highest": "#e4e2e2",
+        "inverse-surface": "#303030",
+        "on-error-container": "#93000a",
+        "tertiary-fixed": "#e7e2d4",
+        "background": "#fbf9f8",
+        "surface": "#fbf9f8",
+        "on-background": "#1b1c1c",
+        "on-surface-variant": "#444748",
+        "on-primary": "#ffffff",
+        "primary-container": "#1c1b1b",
+        "on-primary-fixed": "#1c1b1b",
+        "tertiary": "#000000",
+        "surface-bright": "#fbf9f8",
+        "tertiary-fixed-dim": "#cac6b9",
+        "on-tertiary-fixed-variant": "#49473d",
+        "inverse-primary": "#c8c6c5",
+        "on-tertiary": "#ffffff",
+        "error": "#ba1a1a",
+        "on-error": "#ffffff",
+        "tertiary-container": "#1d1c13",
+        "surface-container-high": "#eae8e7",
+        "on-secondary": "#ffffff",
+        "inverse-on-surface": "#f2f0f0",
+        "primary-fixed": "#e5e2e1",
+        "on-secondary-container": "#636563",
+        "outline-variant": "#c4c7c7"
+      },
+      borderRadius: {
+        "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"
+      },
+      spacing: {
+        "margin-mobile": "24px",
+        "container-max": "1440px",
+        "unit": "8px",
+        "margin-desktop": "80px",
+        "gutter": "32px",
+        "section-gap": "160px"
+      },
+      fontFamily: {
+        "body-lg": ["DM Sans", "sans-serif"],
+        "display-lg-mobile": ["Playfair Display", "serif"],
+        "body-md": ["DM Sans", "sans-serif"],
+        "display-lg": ["Playfair Display", "serif"],
+        "headline-sm": ["Playfair Display", "serif"],
+        "label-caps": ["DM Sans", "sans-serif"],
+        "headline-lg": ["Playfair Display", "serif"]
+      },
+      fontSize: {
+        "body-lg": ["18px", {lineHeight:"1.8", letterSpacing:"0.01em", fontWeight:"400"}],
+        "display-lg-mobile": ["48px", {lineHeight:"1.1", letterSpacing:"-0.01em", fontWeight:"400"}],
+        "body-md": ["16px", {lineHeight:"1.6", fontWeight:"400"}],
+        "display-lg": ["84px", {lineHeight:"1.1", letterSpacing:"-0.02em", fontWeight:"400"}],
+        "headline-sm": ["24px", {lineHeight:"1.3", fontWeight:"400"}],
+        "label-caps": ["12px", {lineHeight:"1.2", letterSpacing:"0.2em", fontWeight:"500"}],
+        "headline-lg": ["40px", {lineHeight:"1.2", fontWeight:"400"}]
+      }
+    }
+  }
+}
+</script>
+<style>
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; box-sizing: border-box; }
+  html { overflow-x: hidden; }
+  body { background-color: #fbf9f8; color: #1b1c1c; overflow-x: hidden; max-width: 100vw; }
+  img { max-width: 100%; display: block; }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+  }
+
+  /* Page transitions */
+  .page { display: none; opacity: 0; transition: opacity 0.4s ease; }
+  .page.active { display: block; opacity: 1; }
+  .page.fade-in { animation: fadeIn 0.4s ease forwards; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* Nav */
+  #main-nav { background: transparent; }
+  .nav-scrolled { background: rgba(251,249,248,0.97) !important; backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(0,0,0,0.06); }
+
+  /* Nav elements white by default, dark when scrolled */
+  #main-nav .nav-el { color: #fff; transition: color 0.3s ease; }
+  #main-nav .nav-el:hover { color: rgba(255,255,255,0.65); }
+  #main-nav.nav-scrolled .nav-el { color: #444748; }
+  #main-nav.nav-scrolled .nav-el:hover { color: #000; }
+  #main-nav .nav-logo { color: #fff; transition: color 0.3s ease; }
+  #main-nav.nav-scrolled .nav-logo { color: #000; }
+  #main-nav .nav-hamburger { color: #fff; transition: color 0.3s ease; }
+  #main-nav.nav-scrolled .nav-hamburger { color: #000; }
+  #main-nav .nav-contact { color: #fff; border-bottom-color: #fff; transition: color 0.3s ease, border-color 0.3s ease, opacity 0.2s ease; }
+  #main-nav.nav-scrolled .nav-contact { color: #000; border-bottom-color: #000; }
+
+  /* On non-hero pages nav is always dark */
+  #main-nav.nav-opaque { background: rgba(251,249,248,0.97); backdrop-filter: blur(16px); box-shadow: 0 1px 0 rgba(0,0,0,0.06); }
+  #main-nav.nav-opaque .nav-el { color: #444748; }
+  #main-nav.nav-opaque .nav-el:hover { color: #000; }
+  #main-nav.nav-opaque .nav-logo { color: #000; }
+  #main-nav.nav-opaque .nav-hamburger { color: #000; }
+  #main-nav.nav-opaque .nav-contact { color: #000; border-bottom-color: #000; }
+
+  /* Gallery hover */
+  .gallery-item:hover img { transform: scale(1.02); }
+  .image-transition { transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+
+  /* Hide scrollbar */
+  .hide-scrollbar::-webkit-scrollbar { display: none; }
+  .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Mat effect */
+  .mat-effect { padding: 16px; background-color: #fbf9f8; border: 1px solid #e7e2d4; }
+  @media (min-width: 768px) { .mat-effect { padding: 40px; } }
+
+  /* Buttons — proper sizing and clean hover */
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: #000; background: transparent;
+    border: 1px solid #000;
+    padding: 14px 24px;
+    transition: background 0.25s ease, color 0.25s ease;
+    cursor: pointer; text-decoration: none;
+    box-sizing: border-box; max-width: 100%; white-space: nowrap;
+  }
+  .btn-primary:hover { background: #000; color: #fff; }
+  .btn-primary:hover .material-symbols-outlined { color: #fff; }
+
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 12px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: #000; background: transparent;
+    border-bottom: 1px solid #000; padding-bottom: 4px;
+    transition: opacity 0.2s ease;
+    cursor: pointer; text-decoration: none;
+    max-width: 100%;
+  }
+  .btn-ghost:hover { opacity: 0.55; }
+
+  /* Nav links — smooth, no color jarring */
+  .nav-link { transition: color 0.2s ease !important; }
+  .nav-link:hover { color: #000 !important; }
+  .nav-link.active { color: #000 !important; border-bottom: 1px solid #000; padding-bottom: 4px; }
+
+  /* Mobile menu overlay */
+  #mobile-menu {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: #fbf9f8;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+  }
+  #mobile-menu.open { display: flex; animation: fadeIn 0.25s ease forwards; }
+
+  /* Category filter */
+  .cat-btn { border-bottom: 2px solid transparent; padding-bottom: 4px; transition: color 0.2s ease, border-color 0.2s ease; color: #444748; }
+  .cat-btn:hover { color: #000; border-bottom-color: rgba(0,0,0,0.3); }
+  .cat-btn.active { color: #000; border-bottom-color: #000; }
+
+  /* Gallery item hide/show */
+  .gallery-article { transition: opacity 0.3s ease; }
+  .gallery-article.hidden { display: none; }
+
+  /* Instagram bento */
+  .bento-item img { transition: all 0.7s ease; }
+  .bento-item:hover img { transform: scale(1.05); filter: grayscale(0%); }
+</style>
+</head>
+<body class="font-body-md text-body-md">
+
+<!-- ===================== TOP NAV ===================== -->
+<nav id="main-nav" class="fixed top-0 w-full transition-all duration-500 ease-in-out" style="z-index:100">
+  <div class="flex justify-between items-center px-6 md:px-margin-desktop py-6 md:py-8 w-full max-w-container-max mx-auto">
+    <a href="#" onclick="navigate('home',this,event)" class="nav-logo font-headline-sm text-headline-sm tracking-tighter">STUDIO</a>
+
+    <div class="hidden md:flex items-center gap-10">
+      <a href="#" onclick="navigate('archive',this,event)" data-page="archive" class="nav-link nav-el font-label-caps text-label-caps transition-all">Архів</a>
+      <a href="#" onclick="navigate('editorial',this,event)" data-page="editorial" class="nav-link nav-el font-label-caps text-label-caps transition-all">Редакційне</a>
+      <a href="#" onclick="navigate('exhibitions',this,event)" data-page="exhibitions" class="nav-link nav-el font-label-caps text-label-caps transition-all">Виставки</a>
+      <a href="#" onclick="navigate('process',this,event)" data-page="process" class="nav-link nav-el font-label-caps text-label-caps transition-all">Процес</a>
+      <a href="#" onclick="navigate('contact',this,event)" data-page="contact" class="nav-link nav-el font-label-caps text-label-caps transition-all">Запит</a>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <a href="#" onclick="navigate('contact',this,event)" class="nav-contact hidden md:inline font-label-caps text-label-caps border-b pb-1 hover:opacity-70 transition-all">Контакт</a>
+      <button onclick="toggleMobileMenu()" class="nav-hamburger md:hidden material-symbols-outlined">menu</button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== MOBILE MENU ===================== -->
+<div id="mobile-menu">
+  <button onclick="toggleMobileMenu()" class="absolute top-6 right-6 material-symbols-outlined text-primary text-3xl">close</button>
+  <a href="#" onclick="navigate('archive',null,event);toggleMobileMenu()" class="font-headline-lg text-headline-lg text-primary">Архів</a>
+  <a href="#" onclick="navigate('editorial',null,event);toggleMobileMenu()" class="font-headline-lg text-headline-lg text-primary">Редакційне</a>
+  <a href="#" onclick="navigate('exhibitions',null,event);toggleMobileMenu()" class="font-headline-lg text-headline-lg text-primary">Виставки</a>
+  <a href="#" onclick="navigate('process',null,event);toggleMobileMenu()" class="font-headline-lg text-headline-lg text-primary">Процес</a>
+  <a href="#" onclick="navigate('contact',null,event);toggleMobileMenu()" class="font-headline-lg text-headline-lg text-primary">Запит</a>
+  <a href="#" onclick="navigate('contact',null,event);toggleMobileMenu()" class="font-label-caps text-label-caps text-on-surface-variant mt-8">CONTACT</a>
+</div>
+
+<!-- ===================== СТОРІНКИ ===================== -->
+<div id="pages-wrapper">
+
+<!-- ============ PAGE: HOME ============ -->
+<div id="page-home" class="page active fade-in">
+  <!-- Hero -->
+  <section class="relative h-screen w-full flex flex-col justify-end pb-16 md:pb-24 overflow-hidden">
+    <div class="absolute inset-0 z-0">
+      <img alt="Cinematic Photography Hero"
+        class="w-full h-full object-cover grayscale brightness-90"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcncLveBklO0CvmXGIBN2JU2enY3LX4r_fgt16rKsXiK8O520Z9sHAGU8b0xxOqqzvrzPj7ZBBlYzKRoqLvTYiY90ljoGBy8HgWI5uThWr-SExPwTv85p17husy6u4hLlo5zEA-MpiIeT1Y7bF9Vy_lFOzgcmOwANUzerrCI656X7cFWLkVnutPOseOjp0Nm2hNZ0nVFnmC6HO0GVGVei7hejNF8bvvGgWGpsDk9Ot3zJeysUZ7LAMLWRrA2i2TyKFpu5cssgRKRY"/>
+      <div class="absolute inset-0 bg-gradient-to-t from-background/50 to-transparent"></div>
+    </div>
+    <div class="relative z-10 px-6 md:px-margin-desktop w-full max-w-container-max mx-auto">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8">
+        <div class="col-span-1 md:col-span-8 lg:col-span-7">
+          <span class="font-label-caps text-label-caps text-primary mb-4 md:mb-6 block tracking-[0.3em]">EST. MMXXIV</span>
+          <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary leading-none mb-6 md:mb-8">
+            Вічна фотографія<br/>з емоційною глибиною.
+          </h1>
+          <div class="flex flex-row gap-3 mt-8 md:mt-12 flex-wrap">
+            <a href="#" onclick="navigate('editorial',null,event)" class="btn-primary">
+              Портфоліо <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </a>
+            <a href="#" onclick="navigate('contact',null,event)" class="btn-primary">
+              Контакт <span class="material-symbols-outlined text-[16px]">mail</span>
+            </a>
+          </div>
+        </div>
+        <div class="hidden lg:flex col-span-5 justify-end items-end">
+          <p class="font-label-caps text-label-caps text-primary leading-relaxed text-right max-w-[200px]">
+            ЛОВИМО ТИШУ МІЖ МИТТЄВОСТЯМИ. БАЗУЄМОСЬ У КОПЕНГАГЕНІ.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Teaser -->
+  <section class="py-24 md:py-section-gap bg-background">
+    <div class="px-6 md:px-margin-desktop w-full max-w-container-max mx-auto">
+      <div class="flex flex-col md:flex-row justify-between items-start mb-12 md:mb-24 gap-8 md:gap-12">
+        <div class="max-w-xl">
+          <h2 class="font-headline-lg text-headline-lg mb-6 md:mb-8">Навмисна Тиша</h2>
+          <p class="font-body-lg text-body-lg text-secondary">
+            Кожен кадр — це дослідження форми та почуття. Ми віримо в силу одного знімка передати те, що слова часто не можуть.
+          </p>
+        </div>
+        <a href="#" onclick="navigate('editorial',null,event)" class="btn-ghost self-start md:self-end whitespace-nowrap">ПЕРЕГЛЯНУТИ ВСІ РОБОТИ</a>
+      </div>
+
+      <!-- Asymmetric Gallery -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-gutter">
+        <div class="col-span-1 md:col-span-7 mb-0">
+          <div class="bg-tertiary-fixed p-1">
+            <div class="overflow-hidden bg-white">
+              <img alt="Minimalist Architecture"
+                class="w-full aspect-[4/5] object-cover hover:scale-105 transition-transform duration-[2000ms] ease-out"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNuVCpuliw8BT-L65NDpKC3NIrRrkKDnKZfID6lGhOLFxqNW6S4LSTgH969wo4DWGu1ZHf9mqKxxwOwGuc6TP-b_LNIVNTU6oQq3tAEmKkdObFvWB2cf8SlTYvM0XKsiM4KKLH5x4oHMVfxcspDDudu17NNP4C7wbWyv3uu3Ug0O4ae2y01wkUPy0yqBcdbA3r48q35k9BDoShGOAL9ynZpj2MSvkevLruXyWwYabAtgTos8AkwLGKIcv-nju1-N_gsllx42LPYuo"/>
+            </div>
+          </div>
+          <div class="mt-4 md:mt-6 flex justify-between items-center">
+            <span class="font-label-caps text-label-caps">I. MONOLITH</span>
+            <span class="font-label-caps text-label-caps text-secondary">ARCHIVE 01</span>
+          </div>
+        </div>
+        <div class="col-span-1 md:col-span-4 md:col-start-9 md:mt-32">
+          <div class="bg-tertiary-fixed p-1">
+            <div class="overflow-hidden bg-white">
+              <img alt="Редакційне Portrait"
+                class="w-full aspect-[3/4] object-cover hover:scale-105 transition-transform duration-[2000ms] ease-out"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxaK2dslA6pbTalEqYa2ltaF5rJKWKUK-Ted9altmM2chig4DKQgmLU9CIRHn09qHa0f4VW30rckA22xFSSq4MOBWfh_CoFYEREX0WjZpd2GeXaziB8heUxgfOswr1kgTp13Gz4BFRb1oO0ChCpwzzd9MzltLtHoCEJnVYr1xbZjbFbXfPViYm0zU2oJHf1RFN3gL1jN_TSeD981vSniAMjY-BIPGLGnAV_EBQZ3uM1_BFPjdbK7P65VDj4yDwY_I8KoV2f0_eObc"/>
+            </div>
+          </div>
+          <div class="mt-4 md:mt-6 flex justify-between items-center">
+            <span class="font-label-caps text-label-caps">II. SILK</span>
+            <span class="font-label-caps text-label-caps text-secondary">ARCHIVE 02</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-background border-t border-tertiary-fixed w-full py-16 md:py-section-gap">
+    <div class="flex flex-col md:flex-row justify-between items-start px-6 md:px-margin-desktop w-full max-w-container-max mx-auto gap-8 md:gap-gutter">
+      <div class="flex flex-col gap-6 md:gap-8">
+        <div class="font-headline-lg text-headline-lg text-primary">STUDIO</div>
+        <p class="font-label-caps text-label-caps text-on-surface-variant max-w-xs">
+          Фотостудія з Копенгагену, що спеціалізується на редакційних та архітектурних проєктах.
+        </p>
+      </div>
+      <div class="flex flex-col sm:flex-row gap-12 md:gap-32">
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-primary font-bold">НАВІГАЦІЯ</span>
+          <a href="#" onclick="navigate('editorial',null,event)" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all">Журнал</a>
+          <a href="#" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all">Правова інформація</a>
+          <a href="#" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all">Доступ до студії</a>
+          <a href="#" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all">Конфіденційність</a>
+        </div>
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-primary font-bold">СОЦІАЛЬНІ МЕРЕЖІ</span>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary underline decoration-1 underline-offset-4" href="#">Instagram</a>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary underline decoration-1 underline-offset-4" href="#">Vimeo</a>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary underline decoration-1 underline-offset-4" href="#">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+    <div class="px-6 md:px-margin-desktop w-full max-w-container-max mx-auto mt-16 md:mt-24 pt-8 flex justify-between items-center border-t border-surface-container">
+      <div class="font-label-caps text-label-caps text-on-surface-variant">© 2024 СТУДІЯ ФОТОГРАФІЇ. УСІ ПРАВА ЗАХИЩЕНІ.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ PAGE: PROCESS ============ -->
+<div id="page-process" class="page">
+  <!-- Hero Spread -->
+  <section class="pt-32 md:pt-60 pb-16 md:pb-section-gap px-6 md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="grid grid-cols-4 md:grid-cols-12 gap-8 md:gap-gutter items-start">
+      <div class="col-span-4 md:col-span-5 md:mt-24 order-2 md:order-1">
+        <span class="font-label-caps text-label-caps text-on-surface-variant block mb-6 md:mb-8">ФІЛОСОФІЯ</span>
+        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-8 md:mb-12 leading-none">Мистецтво<br/>навмисної<br/>тиші.</h1>
+        <div class="max-w-md">
+          <p class="font-body-lg text-body-lg text-secondary mb-6 md:mb-8">
+            У світі, перенасиченому шумом, ми знаходимо силу у стриманості. Наш підхід до фотографії — не про те, щоб зафіксувати те, що є, а про те, щоб вшанувати простір між миттєвостями.
+          </p>
+          <p class="font-body-lg text-body-lg text-secondary">
+            Ми вважаємо, що кожен кадр має відчуватися як медитація — повільне, усвідомлене споглядання світла, текстури та людських емоцій у їхньому найсирішому, неприкрашеному стані.
+          </p>
+        </div>
+      </div>
+      <div class="col-span-4 md:col-span-7 order-1 md:order-2 flex justify-end">
+        <div class="relative w-full aspect-[4/5] md:aspect-[3/4] overflow-hidden bg-surface-container border border-tertiary-fixed p-4 md:p-12">
+          <img alt="Редакційне Portrait"
+            class="w-full h-full object-cover grayscale transition-transform duration-700 hover:scale-105"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOkbGDH9xUFcvEGQgHdKIZ97z8w4JKgvUBHHK3bEuI3qBzST3QNsxo41siixRTRZ8M8SKZ16hhDZwFSrQv6qfoDRIm77xKEuk4FDJqI1Mes3KOwxGUeLpW82UsS8nuSb7ZVRFPdKKAd5rnngIy6NW8ZszRAP1ublwSRzolqAj9sU17PwNgd9VdUI8Gt4UhpqHRvcUQGW26kDeQW-M1M8qw1L4tqbtUTJ8R6rDD7sJxp5RRgJvGWYuX6mpfW_D5xd3VPkhITQDjfBc"/>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Редакційне Story -->
+  <section class="pb-16 md:pb-section-gap bg-surface-container-low">
+    <div class="px-6 md:px-margin-desktop max-w-container-max mx-auto py-16 md:py-32">
+      <div class="grid grid-cols-4 md:grid-cols-12 gap-8 md:gap-gutter">
+        <div class="col-span-4 md:col-start-2 md:col-span-4">
+          <div class="aspect-square bg-surface mb-8 md:mb-12 border border-tertiary-fixed p-4">
+            <img alt="Architectural Detail" class="w-full h-full object-cover"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO36E-8POi50I5CYWdrMbO3U1-WTxjblbqgOR0I_lU4njh4_Ifwi3KhIlej8QLMT9esVslIf5qjstZoRq9AL4f7Q0sCMEy_N-msq0bL9io8eLSX3YvuW8KUVhVprJJhG5GDJJD8qXL187fNThfPP0_a_M9AFufDDzR-ZiqV_qvIeXVF02nkORHeS5FLxRQd0Gd78iQVvXfxEXmSuDoppIqJHpPL8PWJQ4DEf9bPRqFqxFKV8ruMh2zn3T7mARQjrNtj5Kmj71UiXE"/>
+          </div>
+          <h3 class="font-headline-sm text-headline-sm text-primary mb-4 md:mb-6">Світло як мова</h3>
+          <p class="font-body-md text-body-md text-secondary">Світло — наш головний засіб. Ми маніпулюємо ним не лише для освітлення, а й для створення наративної глибини. Від різкого блиску полуденного сонця до м'якого, меланхолійного блакитного кольору золотої години — кожен промінь має своє призначення.</p>
+        </div>
+        <div class="col-span-4 md:col-start-8 md:col-span-4 md:mt-40">
+          <div class="aspect-[4/3] bg-surface mb-8 md:mb-12 border border-tertiary-fixed p-4">
+            <img alt="Мода Texture" class="w-full h-full object-cover grayscale"
+              src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5g_lBpI0-AtX7OaBJFDdd5gPjcuoEgsj3D8zliug6NoaKHeDutlCth931PNKBQ-ISrmQNEccVogSB8KXdliyB9lq9SU7EfGVJTHx_URFUtPsfkerDlTzLIeYCPnOlRLmxPD8rgJd4XMfAITTqRUnpliVn-AtydahVsEbWLCTxo0-VwTTcr-mIDpAmk0B6ipnedwmwbqhjAVQ1wSKXbNwy8cG92VVNa5VbT2WZ3OpfbpZ8mGQ6aGQ4_icXcgwdFUuvRUYHL3kVcOE"/>
+          </div>
+          <h3 class="font-headline-sm text-headline-sm text-primary mb-4 md:mb-6">Тактильна елегантність</h3>
+          <p class="font-body-md text-body-md text-secondary">Ми ставимося до цифрового екрану як до матової сторінки. Текстура, зерно та контраст виставлені бездоганно, щоб візуальний досвід відчувався так само тактильно і постійно, як фізична виставка.</p>
+          <div class="mt-8 md:mt-12">
+            <a href="#" onclick="navigate('editorial',null,event)" class="btn-primary">ПЕРЕГЛЯНУТИ АРХІВ</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote -->
+  <section class="py-16 md:py-section-gap px-6 md:px-margin-desktop max-w-container-max mx-auto text-center">
+    <div class="max-w-3xl mx-auto">
+      <span class="material-symbols-outlined text-outline-variant text-4xl mb-6 md:mb-8 block">format_quote</span>
+      <blockquote class="font-display-lg-mobile md:font-headline-lg text-display-lg-mobile md:text-headline-lg text-primary italic mb-6 md:mb-8">
+        «Справжня розкіш — у тому, що ти вирішуєш не включати.»
+      </blockquote>
+      <cite class="font-label-caps text-label-caps text-on-surface-variant block uppercase tracking-widest">— ЗАСНОВНИК, СТУДІЯ ФОТОГРАФІЇ</cite>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-background border-t border-tertiary-fixed">
+    <div class="flex flex-col md:flex-row justify-between items-start px-6 md:px-margin-desktop py-16 md:py-section-gap w-full max-w-container-max mx-auto gap-8 md:gap-gutter">
+      <div class="flex flex-col gap-8 md:gap-12 max-w-md">
+        <div class="font-headline-lg text-headline-lg text-primary tracking-tighter">STUDIO</div>
+        <p class="font-body-md text-body-md text-on-surface-variant">Спеціалізуємося на якісній редакційній та архітектурній фотографії для брендів, що цінують мінімалізм і художню цілісність.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-x-16 md:gap-x-24 gap-y-8">
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-primary mb-2">НАВІГАЦІЯ</span>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary underline decoration-1 underline-offset-4 transition-all" href="#">Журнал</a>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary underline decoration-1 underline-offset-4 transition-all" href="#">Правова інформація</a>
+        </div>
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-primary mb-2">ЗВ'ЯЗОК</span>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary underline decoration-1 underline-offset-4 transition-all" href="#">Доступ до студії</a>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary underline decoration-1 underline-offset-4 transition-all" href="#">Конфіденційність</a>
+        </div>
+      </div>
+      <div class="mt-0 flex flex-col gap-6 items-start md:items-end">
+        <div class="font-label-caps text-label-caps text-on-surface-variant">© 2024 СТУДІЯ ФОТОГРАФІЇ. УСІ ПРАВА ЗАХИЩЕНІ.</div>
+        <div class="flex gap-6">
+          <span class="material-symbols-outlined text-primary">brand_awareness</span>
+          <span class="material-symbols-outlined text-primary">camera</span>
+          <span class="material-symbols-outlined text-primary">share</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ PAGE: EDITORIAL ============ -->
+<div id="page-editorial" class="page">
+  <!-- Hero -->
+  <header class="pt-32 md:pt-40 px-6 md:px-margin-desktop mb-16 md:mb-section-gap max-w-container-max mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+      <div class="md:col-span-8">
+        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6 md:mb-8">Вибрані роботи. 2022—2024</h1>
+        <p class="font-body-lg text-body-lg text-secondary max-w-xl">Добірка візуальних наративів у редакційній, модній та портретній зйомці. Зосереджена на взаємодії природного світла та людської форми.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Category Filter -->
+  <section class="px-6 md:px-margin-desktop mb-12 max-w-container-max mx-auto">
+    <div class="flex flex-wrap gap-6 md:gap-8 border-b border-surface-variant pb-6 overflow-x-auto hide-scrollbar">
+      <button onclick="filterGallery('all',this)" class="cat-btn active font-label-caps text-label-caps text-primary flex-none">Усі категорії</button>
+      <button onclick="filterGallery('weddings',this)" class="cat-btn font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all flex-none">Весілля</button>
+      <button onclick="filterGallery('portraits',this)" class="cat-btn font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all flex-none">Портрети</button>
+      <button onclick="filterGallery('fashion',this)" class="cat-btn font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all flex-none">Мода</button>
+      <button onclick="filterGallery('editorial',this)" class="cat-btn font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all flex-none">Редакційне</button>
+    </div>
+  </section>
+
+  <!-- Gallery Grid - Desktop -->
+  <section class="hidden md:block px-margin-desktop mb-section-gap max-w-container-max mx-auto">
+    <div class="grid grid-cols-2 gap-x-gutter gap-y-20">
+      <!-- Item 1 - full width -->
+      <div class="col-span-2 group gallery-item gallery-article" data-cat="fashion">
+        <div class="overflow-hidden bg-surface-container mb-5 border border-transparent hover:border-tertiary-fixed transition-colors duration-300 p-4">
+          <img class="w-full aspect-[16/7] object-cover image-transition"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnsiTpbGaooaTgm1dPqE1TU3OpqK-4xSOUEkUac7M7Al1hJdeWAC3oS_JgLt0X8vajBDqPEj6awU9APQCi3g0qYaEpFrZy-Dxq8Sp0OXUHNRLXkkoSjg5SgNuvYkcz_2QftJfOr7ZOZV1Uxoox5L5iFmruKbHndAsNZcZSlzRKGLa49-q9tVcDynowbmKuFIHeuYq6o1h7b0ruS2sJ_NRj5wfpo3pV2QM-ZYX0k1Zkv-BQHkdX5YbcxR1UZ7sQ7H59VktcGc8ulYY"/>
+        </div>
+        <div class="flex justify-between items-baseline px-1">
+          <span class="font-label-caps text-label-caps text-secondary">001 / Мода</span>
+          <h3 class="font-headline-sm text-headline-sm">The Sculptural Form</h3>
+        </div>
+      </div>
+      <!-- Item 2 -->
+      <div class="group gallery-item gallery-article" data-cat="editorial">
+        <div class="overflow-hidden bg-surface-container mb-5 border border-transparent hover:border-tertiary-fixed transition-colors duration-300 p-4">
+          <img class="w-full aspect-[3/4] object-cover image-transition"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyC3RQLRADtf2X4QLt3U7iji27ynbLP-D-9psGHS9D01dbDTuzYC0gsi9OnG0MKah4kmGELGVRDR-IPOu1AGhiRbfStLoKIVc0mM-cVQAvHB8_FqsSkka4Kth-kG8bd3OWSwtrwTOxD4LUvzq9BnynLD4qJDlKWtI8zcRCcQsMjY-ASQZCUcOdx1-3nIeoNDHSmRPVyQBQiMgb9mpWVkvM0tWpJistGHDAGZ2KM1xyk372sCBiQAp28ciT_M0R5tqkMFnnOdYeOJ8"/>
+        </div>
+        <div class="flex justify-between items-baseline px-1">
+          <span class="font-label-caps text-label-caps text-secondary">002 / Редакційне</span>
+          <h3 class="font-headline-sm text-headline-sm">L'Artiste</h3>
+        </div>
+      </div>
+      <!-- Item 3 -->
+      <div class="group gallery-item gallery-article" data-cat="weddings">
+        <div class="overflow-hidden bg-surface-container mb-5 border border-transparent hover:border-tertiary-fixed transition-colors duration-300 p-4">
+          <img class="w-full aspect-[3/4] object-cover image-transition"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuArTFjEYVrG5JWmXQPqN76u_l9atN0VDekLD_Ihox3UmnF1GP2SuTjhl-TyNbjpxcSEq_YRiBlLaJcZbqNIGHZ3Kj0-sAEqEGzO7Z1TP5oKaSWhoThS2dwm2T5Ms3Apgx6bNxYusRSwX0l4gDE_L8pHUVvPsF8wRZlUYFxJtYvfq7DgCeAM54pelrKKvGVT69nV3WjqMkxVjWMgCYAP-vTq-z8UNxyeEXLi5m2ZkS9xRab8TOQtf2J3kVirdOC2rTzZYs5mbHlD2a0"/>
+        </div>
+        <div class="flex justify-between items-baseline px-1">
+          <span class="font-label-caps text-label-caps text-secondary">003 / Весілля</span>
+          <h3 class="font-headline-sm text-headline-sm">Vows in Glass</h3>
+        </div>
+      </div>
+      <!-- Item 4 - full width -->
+      <div class="col-span-2 group gallery-item gallery-article" data-cat="portraits">
+        <div class="overflow-hidden bg-surface-container mb-5 border border-transparent hover:border-tertiary-fixed transition-colors duration-300 p-4">
+          <img class="w-full aspect-[21/9] object-cover image-transition"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCe0tVsxQFQaTKT4-6jkSr2QsKLEOt6-gk4BA_94_LgxMumWBCTGe6rDEHK_hSNrD_cvOQeMH0DUMJUExsg7cQqMaJqr47CKsQwd4pb9QfW1B_BrliDYX5zvtuWv83YPGpX56j2JnNs8gnc4UZPArVHGYnjR5HKBewaxwbHgCXZiuTKP69D7QGpz4zQWk-8llQqlSrfUJZfT75qbh3xGoIkaCSBDXxACxggTQR0ScA85qdQMkKGV78ek2kRXZpwGLidKowEAsftYc4"/>
+        </div>
+        <div class="flex justify-between items-baseline px-1">
+          <span class="font-label-caps text-label-caps text-secondary">004 / Редакційне</span>
+          <h3 class="font-headline-sm text-headline-sm">Desert Monologue</h3>
+        </div>
+      </div>
+      <!-- Item 5 -->
+      <div class="group gallery-item gallery-article" data-cat="portraits">
+        <div class="overflow-hidden bg-surface-container mb-5 border border-transparent hover:border-tertiary-fixed transition-colors duration-300 p-4">
+          <img class="w-full aspect-[2/3] object-cover image-transition"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7epMfSp_NkpVq2hDXuE4t0RtMUgl-ees2Y0C_BUaIrP_VLAdBa3yaHwPneHxiQ3gkutbRWAGf3liY4xTckEUd20Omxb_1Wu0w36wWZrs4TkuGvFg2pUEs1YvOThRsqVN5-v0JLIBl0mAB7PVTDWo_Z4migiSXZaqqBmywXojSkwDI20o9nup2RtYDu_G00wa1bagi_4-zfraD0i6R7ROnbuYvm4IYq_5BIQUZtLVakqullY1fciPwln4a3yqX-sZJtsgImQvX5aE"/>
+        </div>
+        <div class="flex justify-between items-baseline px-1">
+          <span class="font-label-caps text-label-caps text-secondary">005 / Портрети</span>
+          <h3 class="font-headline-sm text-headline-sm">The Urbanist</h3>
+        </div>
+      </div>
+      <!-- Item 6 -->
+      <div class="group gallery-item gallery-article" data-cat="fashion">
+        <div class="overflow-hidden bg-surface-container mb-5 border border-transparent hover:border-tertiary-fixed transition-colors duration-300 p-4">
+          <img class="w-full aspect-[2/3] object-cover image-transition"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvYruBc7myh559UyiyD1w4KwNN9N7BBvPxxz4PgAJpLRmcV6QdJ2_YwViyiOzvyYV9VpSL0vE15nSvoewlw_N2fit-zj4iW4I1OknSejhYdLDzhc5sru3GdsRGcApSmlB-SgL3bub-L-SIqh0B4qRWLmTJyezKfXfBSvaJTqk8ahT1RJk5DeLaczeCfOe--by_F2YOr-fhoXipYA236TtdNZUZuIaTg1_kwYYAAmQvsTbYLMCNiDbJ5RRuNAkKcRMMJmYPhpLBuG0"/>
+        </div>
+        <div class="flex justify-between items-baseline px-1">
+          <span class="font-label-caps text-label-caps text-secondary">006 / Мода</span>
+          <h3 class="font-headline-sm text-headline-sm">L'Hiver</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery - Mobile vertical -->
+  <section class="md:hidden px-margin-mobile flex flex-col gap-16 mb-24">
+    <article class="group gallery-article" data-cat="fashion">
+      <div class="relative w-full aspect-[4/5] bg-surface-container overflow-hidden border border-tertiary-fixed mb-4 p-3">
+        <img alt="Мода Редакційне" class="w-full h-full object-cover image-transition"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvYruBc7myh559UyiyD1w4KwNN9N7BBvPxxz4PgAJpLRmcV6QdJ2_YwViyiOzvyYV9VpSL0vE15nSvoewlw_N2fit-zj4iW4I1OknSejhYdLDzhc5sru3GdsRGcApSmlB-SgL3bub-L-SIqh0B4qRWLmTJyezKfXfBSvaJTqk8ahT1RJk5DeLaczeCfOe--by_F2YOr-fhoXipYA236TtdNZUZuIaTg1_kwYYAAmQvsTbYLMCNiDbJ5RRuNAkKcRMMJmYPhpLBuG0"/>
+      </div>
+      <div class="flex justify-between items-baseline">
+        <h2 class="font-headline-sm text-headline-sm text-primary">L'Hiver</h2>
+        <span class="font-label-caps text-label-caps text-on-surface-variant">Мода</span>
+      </div>
+    </article>
+    <article class="group gallery-article" data-cat="weddings">
+      <div class="relative w-full aspect-[3/4] bg-surface-container overflow-hidden border border-tertiary-fixed mb-4 p-3">
+        <img alt="Wedding Collection" class="w-full h-full object-cover image-transition"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6TL6w_rRGnzjtlnpAgHhfz-B3iQ7V66gILYEINTxg3qdbC68qMC5kHwFQ874xrhe0pv5OZ4iH2z6_eggu3lHMg5O2BL0pKkmOBX-K-3hPO-MxMlgZihhrJ_n4YYkY3vdYUCMz5jGtCrF1hBQKNc21S3cvVgSNsynB_xxCQE0tLeXeJtx5t5eTO8_bh5V1wk2Z9_HqF35R0yBJZBjWPICErc7B__gtXMfYP637u5hhqWpS5PmwGEqwjz2ijXGOFjKgkOI5bqNbb0g"/>
+      </div>
+      <div class="flex justify-between items-baseline">
+        <h2 class="font-headline-sm text-headline-sm text-primary">Aura &amp; Elias</h2>
+        <span class="font-label-caps text-label-caps text-on-surface-variant">Весілля</span>
+      </div>
+    </article>
+    <article class="group gallery-article" data-cat="portraits">
+      <div class="relative w-full aspect-square bg-surface-container overflow-hidden border border-tertiary-fixed mb-4 p-3">
+        <img alt="Portrait Study" class="w-full h-full object-cover image-transition"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxaK2dslA6pbTalEqYa2ltaF5rJKWKUK-Ted9altmM2chig4DKQgmLU9CIRHn09qHa0f4VW30rckA22xFSSq4MOBWfh_CoFYEREX0WjZpd2GeXaziB8heUxgfOswr1kgTp13Gz4BFRb1oO0ChCpwzzd9MzltLtHoCEJnVYr1xbZjbFbXfPViYm0zU2oJHf1RFN3gL1jN_TSeD981vSniAMjY-BIPGLGnAV_EBQZ3uM1_BFPjdbK7P65VDj4yDwY_I8KoV2f0_eObc"/>
+      </div>
+      <div class="flex justify-between items-baseline">
+        <h2 class="font-headline-sm text-headline-sm text-primary">Symmetry</h2>
+        <span class="font-label-caps text-label-caps text-on-surface-variant">Портрети</span>
+      </div>
+    </article>
+    <article class="group gallery-article" data-cat="editorial">
+      <div class="relative w-full aspect-[4/5] bg-surface-container overflow-hidden border border-tertiary-fixed mb-4 p-3">
+        <img alt="Studio Процес" class="w-full h-full object-cover image-transition"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwBLsgu9V_Q83Ww0OzUYk4k2B8HSyKQM1DjK1lPAFMD6JcpUHj58mmgGkp5u61RFRzV-VkRZwguZNYnlPlXRrOr28YFqwlyKsiTH1Y1sBTaWDh12Ua89BI6RC8OX49tJvEGPYb-lIajQkosXftcS-CL9Wpgqd5IxCxD4PmxcH2z5APPGpvBjWG4cKk8UCNlmqfnA8MpfwUHC4sqCTxb5ecSKvAcB8DRoP3NS2F90rzGG36GDTuUK5_lGUoT1NGgVmKVTgIUOoH7B8"/>
+      </div>
+      <div class="flex justify-between items-baseline">
+        <h2 class="font-headline-sm text-headline-sm text-primary">Fabric &amp; Form</h2>
+        <span class="font-label-caps text-label-caps text-on-surface-variant">Мода</span>
+      </div>
+    </article>
+  </section>
+
+  <!-- Newsletter CTA -->
+  <section class="bg-surface-container-low py-16 md:py-section-gap px-6 md:px-margin-desktop text-center">
+    <div class="max-w-2xl mx-auto">
+      <span class="font-label-caps text-label-caps text-secondary block mb-4 md:mb-6">Журнал Subscription</span>
+      <h2 class="font-headline-lg text-headline-lg mb-8 md:mb-12">Отримуйте сезонні монографії та запрошення на виставки.</h2>
+      <div class="flex flex-col md:flex-row gap-6 items-stretch md:items-end mt-4">
+        <div class="flex-grow w-full text-left">
+          <label class="font-label-caps text-label-caps mb-3 block">Електронна адреса</label>
+          <input class="w-full bg-transparent border-b border-primary py-3 px-3 focus:outline-none focus:border-black font-body-md text-body-md placeholder:text-on-surface-variant" placeholder="ім'я@example.com" type="email"/>
+        </div>
+        <button class="btn-primary whitespace-nowrap self-end">Підписатись</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-background border-t border-tertiary-fixed w-full py-16 md:py-section-gap">
+    <div class="flex flex-col md:flex-row justify-between items-start px-6 md:px-margin-desktop w-full max-w-container-max mx-auto gap-8 md:gap-gutter">
+      <div class="mb-0 md:mb-0">
+        <span class="font-headline-lg text-headline-lg text-primary">STUDIO</span>
+        <p class="font-label-caps text-label-caps text-secondary mt-4">© 2024 СТУДІЯ ФОТОГРАФІЇ. УСІ ПРАВА ЗАХИЩЕНІ.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-x-16 md:gap-x-24 gap-y-8">
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-primary">Запити</span>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary underline decoration-1 underline-offset-4 transition-all" href="#">Журнал</a>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary underline decoration-1 underline-offset-4 transition-all" href="#">Доступ до студії</a>
+        </div>
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-primary">Правова інформація</span>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary underline decoration-1 underline-offset-4 transition-all" href="#">Правова інформація</a>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary underline decoration-1 underline-offset-4 transition-all" href="#">Конфіденційність</a>
+        </div>
+      </div>
+      <div class="mt-0">
+        <div class="flex gap-6">
+          <a class="text-primary hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined">public</span></a>
+          <a class="text-primary hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined">camera_indoor</span></a>
+          <a class="text-primary hover:opacity-70 transition-opacity" href="#"><span class="material-symbols-outlined">mail</span></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ PAGE: CONTACT ============ -->
+<div id="page-contact" class="page">
+  <!-- Hero + Form -->
+  <section class="pt-36 md:pt-[240px] pb-16 md:pb-section-gap px-6 md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-gutter">
+      <div class="col-span-1 md:col-span-6">
+        <span class="font-label-caps text-label-caps text-secondary mb-4 block">ЗВ'ЯЖІТЬСЯ З НАМИ</span>
+        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg mb-6 md:mb-8">Співпрацюйте з нашою студією.</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-md">
+          Ми представляємо глобальний колектив фотографів та візуальних художників, зосереджений на редакційній досконалості та комерційному престижі.
+        </p>
+      </div>
+      <!-- Form -->
+      <div class="col-span-1 md:col-span-6 mt-8 md:mt-0">
+        <div class="flex flex-col gap-8 md:gap-12">
+          <div class="relative">
+            <label class="font-label-caps text-label-caps text-secondary mb-2 block">ПОВНЕ ІМ'Я</label>
+            <input class="w-full bg-transparent border-t-0 border-x-0 border-b border-outline focus:border-primary focus:ring-0 px-0 py-2 font-body-md text-body-md transition-colors" placeholder="Введіть ваше ім'я" type="text"/>
+          </div>
+          <div class="relative">
+            <label class="font-label-caps text-label-caps text-secondary mb-2 block">ЕЛЕКТРОННА АДРЕСА</label>
+            <input class="w-full bg-transparent border-t-0 border-x-0 border-b border-outline focus:border-primary focus:ring-0 px-0 py-2 font-body-md text-body-md transition-colors" placeholder="email@example.com" type="email"/>
+          </div>
+          <div class="relative">
+            <label class="font-label-caps text-label-caps text-secondary mb-2 block">ПОВІДОМЛЕННЯ</label>
+            <textarea class="w-full bg-transparent border-t-0 border-x-0 border-b border-outline focus:border-primary focus:ring-0 px-0 py-2 font-body-md text-body-md transition-colors resize-none" placeholder="Розкажіть про ваш проєкт" rows="4"></textarea>
+          </div>
+          <div class="pt-2 md:pt-4">
+            <button class="btn-primary">
+              НАДІСЛАТИ ЗАПИТ <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Instagram Bento -->
+  <section class="pb-16 md:pb-section-gap px-6 md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="flex justify-between items-end mb-10 md:mb-16">
+      <div>
+        <span class="font-label-caps text-label-caps text-secondary block mb-2">ДОБІРКА</span>
+        <h2 class="font-headline-lg text-headline-lg">Стежте за нами</h2>
+      </div>
+      <a class="font-label-caps text-label-caps text-primary border-b border-primary pb-1" href="#">@STUDIO_VISUALS</a>
+    </div>
+    <!-- Desktop Bento -->
+    <div class="hidden md:grid grid-cols-12 grid-rows-2 gap-gutter h-[800px]">
+      <div class="md:col-span-4 md:row-span-2 relative overflow-hidden group bento-item">
+        <img class="w-full h-full object-cover grayscale transition-all duration-700"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1_X8iPQWNnthxMji2ZosYCehvr36f8qid0m3P48o_1s24USZcIlqnFuzIZPvcEaetzutaGs9HkRKfHhwM1CuxkhyroMFPiM3gOknN09sUBFpYG63mOTuV0qfgHzOtenHPR2QSsA-h_KPMi3L6umXAtaxl1m3O4i7XeBq5n-4yi0eMf0RvNF9rU1l0a-nUYZE9mXLDphvmnG9Mp5A7hSHws_WKBzUGCQj-BWTQJZPCz7J9TVaNgTbpqbj_apVRxjVxxjK9ITXIz7M"/>
+        <div class="absolute inset-0 bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+      </div>
+      <div class="md:col-span-8 md:row-span-1 relative overflow-hidden group bento-item">
+        <img class="w-full h-full object-cover transition-transform duration-700"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEY5w3l2sYaPyYD4hjQ39pqTnExz6z49-02XL0EKM_3xI7vk_EwAV76V51iMfxgXVKdOXKK6PcAyXR_YM7Y8iBUsNZWmicDdrscenlrSrd7SSMZwz26zRtnbbK8ktIMQhWiNuuc2b0qrKgr1WsIPxLePhQzzdumOnvvq3p2lExSddI3pZXudOKUnp_ddY6i8fjXA_wuUopHRh1uYm6MJzTMHeUsSsZe02taYyGPk9PyTXJ3pQuCibjLFrJ13EudK7NVb4CU-y4DCM"/>
+      </div>
+      <div class="md:col-span-4 md:row-span-1 relative overflow-hidden group bento-item">
+        <img class="w-full h-full object-cover transition-all duration-700"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuS7EN4icJqL0H0NEEVug3Ygy2sTnt3ZT7vD3e_m5xtUJxw2_zDbTL0vjeKzehkSq6lh_xa9M2nFYxKcjxOsJW86fCrAkZEg0k2_Gla8amk3p1xhyrE-ZLnFfP8R_1ccGZj24yEYTcpSDFXZ6m45TuWZQaNsB_V47saPVjoJvaLVanTHP25mlwn-1lTa_mIx2H3ed9rlwctHg0HkXK2VIilEYwadCGmUIXek15dSUXyfmCviPk7u-pM_zVlJ9bzDYQZPsPkvjzA_A"/>
+      </div>
+      <div class="md:col-span-4 md:row-span-1 relative overflow-hidden group bento-item">
+        <img class="w-full h-full object-cover transition-transform duration-700"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9zd3CsRVDwKdGMryweDX8SS2Q4cUk_oZtinL07QASWgSpDuO1fq9ks7-loCU_6ebwN8LzRrsyLl7rv7_Ivx0ua-0LaeABIkv-_mkHcBgwFHnlAt3q8cuyRUJYgvxt5eKLaXjbweJ97JDIoRscdFcE5tBlT09kaDRmH2OXPLEfMmfnj0F_aE9dkCNj7fBzm8Z6jgqPHEKLX79riN5GI6gvMmz-QmBt5poxT5faVndkBscvqoFSP2q6tu6crBnFYA0K1Bdi05pFg6k"/>
+      </div>
+    </div>
+    <!-- Mobile Bento - 2x2 grid -->
+    <div class="md:hidden grid grid-cols-2 gap-3" style="height:480px">
+      <div class="row-span-2 relative overflow-hidden group bento-item">
+        <img class="w-full h-full object-cover grayscale transition-all duration-700"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1_X8iPQWNnthxMji2ZosYCehvr36f8qid0m3P48o_1s24USZcIlqnFuzIZPvcEaetzutaGs9HkRKfHhwM1CuxkhyroMFPiM3gOknN09sUBFpYG63mOTuV0qfgHzOtenHPR2QSsA-h_KPMi3L6umXAtaxl1m3O4i7XeBq5n-4yi0eMf0RvNF9rU1l0a-nUYZE9mXLDphvmnG9Mp5A7hSHws_WKBzUGCQj-BWTQJZPCz7J9TVaNgTbpqbj_apVRxjVxxjK9ITXIz7M"/>
+      </div>
+      <div class="relative overflow-hidden group bento-item">
+        <img class="w-full h-full object-cover transition-transform duration-700"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEY5w3l2sYaPyYD4hjQ39pqTnExz6z49-02XL0EKM_3xI7vk_EwAV76V51iMfxgXVKdOXKK6PcAyXR_YM7Y8iBUsNZWmicDdrscenlrSrd7SSMZwz26zRtnbbK8ktIMQhWiNuuc2b0qrKgr1WsIPxLePhQzzdumOnvvq3p2lExSddI3pZXudOKUnp_ddY6i8fjXA_wuUopHRh1uYm6MJzTMHeUsSsZe02taYyGPk9PyTXJ3pQuCibjLFrJ13EudK7NVb4CU-y4DCM"/>
+      </div>
+      <div class="relative overflow-hidden group bento-item">
+        <img class="w-full h-full object-cover transition-all duration-700"
+          src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9zd3CsRVDwKdGMryweDX8SS2Q4cUk_oZtinL07QASWgSpDuO1fq9ks7-loCU_6ebwN8LzRrsyLl7rv7_Ivx0ua-0LaeABIkv-_mkHcBgwFHnlAt3q8cuyRUJYgvxt5eKLaXjbweJ97JDIoRscdFcE5tBlT09kaDRmH2OXPLEfMmfnj0F_aE9dkCNj7fBzm8Z6jgqPHEKLX79riN5GI6gvMmz-QmBt5poxT5faVndkBscvqoFSP2q6tu6crBnFYA0K1Bdi05pFg6k"/>
+      </div>
+    </div>
+  </section>
+
+  <!-- Studio Details -->
+  <section class="pb-16 md:pb-section-gap px-6 md:px-margin-desktop max-w-container-max mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-gutter items-center">
+      <div class="col-span-1 md:col-span-4 md:col-start-2 order-2 md:order-1">
+        <div class="mat-effect">
+          <img class="w-full aspect-[3/4] object-cover"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_RxEoxqPGeXZi6eTCK8DvXUTWjNqRAX4aQLt70rMgb8GdjTcNIc62iKUOtmpWroLZQoCcP-lVplMUplKdHBgy_TgNyHNpwISsyA-y_-oaMlRRPXhiu91M5LlcQ8BJ1W0mCrnXQ8sACowNxthMvHKx7RUdqVKvSoZZC5_nLV528Uw6ia_vMVzA2OTgT5d6JGo56V1VwRU-2fFPxWrS7SL4rieCVzVyaFflu-n-mUl7Jsd5WzI4Yf4Ybzcv3lxcyzbQCqRQMR94NwE"/>
+        </div>
+      </div>
+      <div class="col-span-1 md:col-span-5 md:col-start-7 order-1 md:order-2 mb-8 md:mb-0">
+        <h2 class="font-headline-lg text-headline-lg mb-6 md:mb-8 leading-tight">Відвідайте Ательє</h2>
+        <div class="space-y-8 md:space-y-12">
+          <div class="flex flex-col gap-2">
+            <span class="font-label-caps text-label-caps text-secondary">STOCKHOLM</span>
+            <p class="font-body-lg text-body-lg">Södermalmsallén 36,<br/>118 28 Stockholm, Sweden</p>
+          </div>
+          <div class="flex flex-col gap-2">
+            <span class="font-label-caps text-label-caps text-secondary">NEW YORK</span>
+            <p class="font-body-lg text-body-lg">142 Wooster St,<br/>New York, NY 10012, USA</p>
+          </div>
+          <div class="flex flex-col gap-4 pt-4">
+            <a class="font-label-caps text-label-caps text-primary hover:underline underline-offset-8 transition-all" href="mailto:hello@studio.com">HELLO@STUDIO.COM</a>
+            <a class="font-label-caps text-label-caps text-primary hover:underline underline-offset-8 transition-all" href="tel:+4600000000">+46 8 123 45 67</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-background border-t border-tertiary-fixed w-full py-16 md:py-section-gap">
+    <div class="flex flex-col md:flex-row justify-between items-start px-6 md:px-margin-desktop w-full max-w-container-max mx-auto gap-8 md:gap-gutter">
+      <div class="flex flex-col gap-6 md:gap-8 w-full md:w-1/3">
+        <div class="font-headline-lg text-headline-lg text-primary tracking-tighter">STUDIO</div>
+        <p class="font-body-md text-body-md text-on-surface-variant max-w-xs">Досліджуємо перетин сучасної фотографії, архітектурної тиші та редакційної майстерності.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-x-16 md:gap-x-24 gap-y-8 w-full md:w-auto">
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-primary mb-2">СТОРІНКИ</span>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Журнал</a>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Архів</a>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#" onclick="navigate('process',null,event)">Процес</a>
+        </div>
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-primary mb-2">LEGAL</span>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Правова інформація</a>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Доступ до студії</a>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Конфіденційність</a>
+        </div>
+      </div>
+      <div class="flex flex-col gap-4 w-full md:w-auto">
+        <span class="font-label-caps text-label-caps text-primary mb-2">РОЗСИЛКА</span>
+        <div class="flex items-center border-b border-outline focus-within:border-primary transition-all py-2">
+          <input class="bg-transparent border-none focus:ring-0 font-body-md text-body-md px-2 py-1 w-48" placeholder="Приєднатись" type="email"/>
+          <button class="material-symbols-outlined text-primary ml-2 hover:opacity-60 transition-opacity cursor-pointer">arrow_forward</button>
+        </div>
+      </div>
+    </div>
+    <div class="px-6 md:px-margin-desktop w-full max-w-container-max mx-auto mt-16 md:mt-24">
+      <div class="font-label-caps text-label-caps text-on-surface-variant">© 2024 СТУДІЯ ФОТОГРАФІЇ. УСІ ПРАВА ЗАХИЩЕНІ.</div>
+    </div>
+  </footer>
+</div>
+
+</div><!-- /pages-wrapper -->
+
+<!-- ============ PAGE: ARCHIVE ============ -->
+<div id="page-archive" class="page">
+
+  <!-- Hero -->
+  <header class="pt-32 md:pt-44 px-6 md:px-margin-desktop pb-16 md:pb-24 max-w-container-max mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+      <div class="md:col-span-7">
+        <span class="font-label-caps text-label-caps text-on-surface-variant block mb-6">ПОВНИЙ АРХІВ</span>
+        <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg leading-none mb-8">Every frame.<br/>Every season.</h1>
+      </div>
+      <div class="md:col-span-5 flex items-end">
+        <p class="font-body-lg text-body-lg text-secondary max-w-sm">
+          Хронологічний запис усіх робіт студії — від замовлених кампаній до особистих візуальних досліджень. З 2018 року до сьогодні.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Year filter -->
+  <section class="px-6 md:px-margin-desktop max-w-container-max mx-auto mb-16">
+    <div class="flex gap-8 border-b border-surface-variant pb-5 overflow-x-auto hide-scrollbar">
+      <button onclick="filterАрхів('all',this)" class="cat-btn active font-label-caps text-label-caps flex-none">Усі роки</button>
+      <button onclick="filterАрхів('2024',this)" class="cat-btn font-label-caps text-label-caps flex-none">2024</button>
+      <button onclick="filterАрхів('2023',this)" class="cat-btn font-label-caps text-label-caps flex-none">2023</button>
+      <button onclick="filterАрхів('2022',this)" class="cat-btn font-label-caps text-label-caps flex-none">2022</button>
+      <button onclick="filterАрхів('2021',this)" class="cat-btn font-label-caps text-label-caps flex-none">2021</button>
+      <button onclick="filterАрхів('2020',this)" class="cat-btn font-label-caps text-label-caps flex-none">2020</button>
+    </div>
+  </section>
+
+  <!-- Архів grid — 3 columns desktop, 1 mobile -->
+  <section class="px-6 md:px-margin-desktop max-w-container-max mx-auto mb-24 md:mb-section-gap">
+
+    <!-- 2024 -->
+    <div class="archive-year mb-20" data-year="2024">
+      <div class="flex items-center gap-8 mb-10">
+        <span class="font-label-caps text-label-caps text-on-surface-variant">2024</span>
+        <div class="flex-1 h-px bg-surface-variant"></div>
+        <span class="font-label-caps text-label-caps text-on-surface-variant">08 РОБІТ</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-x-gutter gap-y-12">
+        <div class="group">
+          <div class="overflow-hidden border border-tertiary-fixed p-3 mb-4 bg-surface-container-low hover:border-outline transition-colors duration-300">
+            <img class="w-full aspect-[3/4] object-cover image-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnsiTpbGaooaTgm1dPqE1TU3OpqK-4xSOUEkUac7M7Al1hJdeWAC3oS_JgLt0X8vajBDqPEj6awU9APQCi3g0qYaEpFrZy-Dxq8Sp0OXUHNRLXkkoSjg5SgNuvYkcz_2QftJfOr7ZOZV1Uxoox5L5iFmruKbHndAsNZcZSlzRKGLa49-q9tVcDynowbmKuFIHeuYq6o1h7b0ruS2sJ_NRj5wfpo3pV2QM-ZYX0k1Zkv-BQHkdX5YbcxR1UZ7sQ7H59VktcGc8ulYY" alt=""/>
+          </div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-headline-sm text-headline-sm">Меридіан I</h3>
+            <span class="font-label-caps text-label-caps text-on-surface-variant">Мода</span>
+          </div>
+          <p class="font-body-md text-body-md text-secondary mt-1">Березень 2024</p>
+        </div>
+        <div class="group">
+          <div class="overflow-hidden border border-tertiary-fixed p-3 mb-4 bg-surface-container-low hover:border-outline transition-colors duration-300">
+            <img class="w-full aspect-[3/4] object-cover image-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAyC3RQLRADtf2X4QLt3U7iji27ynbLP-D-9psGHS9D01dbDTuzYC0gsi9OnG0MKah4kmGELGVRDR-IPOu1AGhiRbfStLoKIVc0mM-cVQAvHB8_FqsSkka4Kth-kG8bd3OWSwtrwTOxD4LUvzq9BnynLD4qJDlKWtI8zcRCcQsMjY-ASQZCUcOdx1-3nIeoNDHSmRPVyQBQiMgb9mpWVkvM0tWpJistGHDAGZ2KM1xyk372sCBiQAp28ciT_M0R5tqkMFnnOdYeOJ8" alt=""/>
+          </div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-headline-sm text-headline-sm">L'Artiste</h3>
+            <span class="font-label-caps text-label-caps text-on-surface-variant">Редакційне</span>
+          </div>
+          <p class="font-body-md text-body-md text-secondary mt-1">Січень 2024</p>
+        </div>
+        <div class="group">
+          <div class="overflow-hidden border border-tertiary-fixed p-3 mb-4 bg-surface-container-low hover:border-outline transition-colors duration-300">
+            <img class="w-full aspect-[3/4] object-cover image-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCOkbGDH9xUFcvEGQgHdKIZ97z8w4JKgvUBHHK3bEuI3qBzST3QNsxo41siixRTRZ8M8SKZ16hhDZwFSrQv6qfoDRIm77xKEuk4FDJqI1Mes3KOwxGUeLpW82UsS8nuSb7ZVRFPdKKAd5rnngIy6NW8ZszRAP1ublwSRzolqAj9sU17PwNgd9VdUI8Gt4UhpqHRvcUQGW26kDeQW-M1M8qw1L4tqbtUTJ8R6rDD7sJxp5RRgJvGWYuX6mpfW_D5xd3VPkhITQDjfBc" alt=""/>
+          </div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-headline-sm text-headline-sm">Етюд тиші</h3>
+            <span class="font-label-caps text-label-caps text-on-surface-variant">Портрет</span>
+          </div>
+          <p class="font-body-md text-body-md text-secondary mt-1">Лютий 2024</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2023 -->
+    <div class="archive-year mb-20" data-year="2023">
+      <div class="flex items-center gap-8 mb-10">
+        <span class="font-label-caps text-label-caps text-on-surface-variant">2023</span>
+        <div class="flex-1 h-px bg-surface-variant"></div>
+        <span class="font-label-caps text-label-caps text-on-surface-variant">12 РОБІТ</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-x-gutter gap-y-12">
+        <div class="group">
+          <div class="overflow-hidden border border-tertiary-fixed p-3 mb-4 bg-surface-container-low hover:border-outline transition-colors duration-300">
+            <img class="w-full aspect-[3/4] object-cover image-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuArTFjEYVrG5JWmXQPqN76u_l9atN0VDekLD_Ihox3UmnF1GP2SuTjhl-TyNbjpxcSEq_YRiBlLaJcZbqNIGHZ3Kj0-sAEqEGzO7Z1TP5oKaSWhoThS2dwm2T5Ms3Apgx6bNxYusRSwX0l4gDE_L8pHUVvPsF8wRZlUYFxJtYvfq7DgCeAM54pelrKKvGVT69nV3WjqMkxVjWMgCYAP-vTq-z8UNxyeEXLi5m2ZkS9xRab8TOQtf2J3kVirdOC2rTzZYs5mbHlD2a0" alt=""/>
+          </div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-headline-sm text-headline-sm">Vows in Glass</h3>
+            <span class="font-label-caps text-label-caps text-on-surface-variant">Весілля</span>
+          </div>
+          <p class="font-body-md text-body-md text-secondary mt-1">Вересень 2023</p>
+        </div>
+        <div class="group">
+          <div class="overflow-hidden border border-tertiary-fixed p-3 mb-4 bg-surface-container-low hover:border-outline transition-colors duration-300">
+            <img class="w-full aspect-[3/4] object-cover image-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7epMfSp_NkpVq2hDXuE4t0RtMUgl-ees2Y0C_BUaIrP_VLAdBa3yaHwPneHxiQ3gkutbRWAGf3liY4xTckEUd20Omxb_1Wu0w36wWZrs4TkuGvFg2pUEs1YvOThRsqVN5-v0JLIBl0mAB7PVTDWo_Z4migiSXZaqqBmywXojSkwDI20o9nup2RtYDu_G00wa1bagi_4-zfraD0i6R7ROnbuYvm4IYq_5BIQUZtLVakqullY1fciPwln4a3yqX-sZJtsgImQvX5aE" alt=""/>
+          </div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-headline-sm text-headline-sm">The Urbanist</h3>
+            <span class="font-label-caps text-label-caps text-on-surface-variant">Портрет</span>
+          </div>
+          <p class="font-body-md text-body-md text-secondary mt-1">Червень 2023</p>
+        </div>
+        <div class="group">
+          <div class="overflow-hidden border border-tertiary-fixed p-3 mb-4 bg-surface-container-low hover:border-outline transition-colors duration-300">
+            <img class="w-full aspect-[3/4] object-cover image-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvYruBc7myh559UyiyD1w4KwNN9N7BBvPxxz4PgAJpLRmcV6QdJ2_YwViyiOzvyYV9VpSL0vE15nSvoewlw_N2fit-zj4iW4I1OknSejhYdLDzhc5sru3GdsRGcApSmlB-SgL3bub-L-SIqh0B4qRWLmTJyezKfXfBSvaJTqk8ahT1RJk5DeLaczeCfOe--by_F2YOr-fhoXipYA236TtdNZUZuIaTg1_kwYYAAmQvsTbYLMCNiDbJ5RRuNAkKcRMMJmYPhpLBuG0" alt=""/>
+          </div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-headline-sm text-headline-sm">L'Hiver</h3>
+            <span class="font-label-caps text-label-caps text-on-surface-variant">Мода</span>
+          </div>
+          <p class="font-body-md text-body-md text-secondary mt-1">Грудень 2023</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2022 -->
+    <div class="archive-year mb-20" data-year="2022">
+      <div class="flex items-center gap-8 mb-10">
+        <span class="font-label-caps text-label-caps text-on-surface-variant">2022</span>
+        <div class="flex-1 h-px bg-surface-variant"></div>
+        <span class="font-label-caps text-label-caps text-on-surface-variant">09 РОБІТ</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-x-gutter gap-y-12">
+        <div class="group">
+          <div class="overflow-hidden border border-tertiary-fixed p-3 mb-4 bg-surface-container-low hover:border-outline transition-colors duration-300">
+            <img class="w-full aspect-[3/4] object-cover image-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwBLsgu9V_Q83Ww0OzUYk4k2B8HSyKQM1DjK1lPAFMD6JcpUHj58mmgGkp5u61RFRzV-VkRZwguZNYnlPlXRrOr28YFqwlyKsiTH1Y1sBTaWDh12Ua89BI6RC8OX49tJvEGPYb-lIajQkosXftcS-CL9Wpgqd5IxCxD4PmxcH2z5APPGpvBjWG4cKk8UCNlmqfnA8MpfwUHC4sqCTxb5ecSKvAcB8DRoP3NS2F90rzGG36GDTuUK5_lGUoT1NGgVmKVTgIUOoH7B8" alt=""/>
+          </div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-headline-sm text-headline-sm">Fabric &amp; Form</h3>
+            <span class="font-label-caps text-label-caps text-on-surface-variant">Мода</span>
+          </div>
+          <p class="font-body-md text-body-md text-secondary mt-1">Квітень 2022</p>
+        </div>
+        <div class="group">
+          <div class="overflow-hidden border border-tertiary-fixed p-3 mb-4 bg-surface-container-low hover:border-outline transition-colors duration-300">
+            <img class="w-full aspect-[3/4] object-cover image-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxaK2dslA6pbTalEqYa2ltaF5rJKWKUK-Ted9altmM2chig4DKQgmLU9CIRHn09qHa0f4VW30rckA22xFSSq4MOBWfh_CoFYEREX0WjZpd2GeXaziB8heUxgfOswr1kgTp13Gz4BFRb1oO0ChCpwzzd9MzltLtHoCEJnVYr1xbZjbFbXfPViYm0zU2oJHf1RFN3gL1jN_TSeD981vSniAMjY-BIPGLGnAV_EBQZ3uM1_BFPjdbK7P65VDj4yDwY_I8KoV2f0_eObc" alt=""/>
+          </div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-headline-sm text-headline-sm">Symmetry</h3>
+            <span class="font-label-caps text-label-caps text-on-surface-variant">Портрет</span>
+          </div>
+          <p class="font-body-md text-body-md text-secondary mt-1">Липень 2022</p>
+        </div>
+        <div class="group">
+          <div class="overflow-hidden border border-tertiary-fixed p-3 mb-4 bg-surface-container-low hover:border-outline transition-colors duration-300">
+            <img class="w-full aspect-[3/4] object-cover image-transition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC6TL6w_rRGnzjtlnpAgHhfz-B3iQ7V66gILYEINTxg3qdbC68qMC5kHwFQ874xrhe0pv5OZ4iH2z6_eggu3lHMg5O2BL0pKkmOBX-K-3hPO-MxMlgZihhrJ_n4YYkY3vdYUCMz5jGtCrF1hBQKNc21S3cvVgSNsynB_xxCQE0tLeXeJtx5t5eTO8_bh5V1wk2Z9_HqF35R0yBJZBjWPICErc7B__gtXMfYP637u5hhqWpS5PmwGEqwjz2ijXGOFjKgkOI5bqNbb0g" alt=""/>
+          </div>
+          <div class="flex justify-between items-baseline">
+            <h3 class="font-headline-sm text-headline-sm">Aura &amp; Elias</h3>
+            <span class="font-label-caps text-label-caps text-on-surface-variant">Весілля</span>
+          </div>
+          <p class="font-body-md text-body-md text-secondary mt-1">Жовтень 2022</p>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-background border-t border-tertiary-fixed w-full py-16 md:py-section-gap">
+    <div class="flex flex-col md:flex-row justify-between items-start px-6 md:px-margin-desktop w-full max-w-container-max mx-auto gap-8 md:gap-gutter">
+      <div class="flex flex-col gap-6">
+        <div class="font-headline-lg text-headline-lg text-primary">STUDIO</div>
+        <p class="font-label-caps text-label-caps text-on-surface-variant max-w-xs">Фотостудія з Копенгагену, що спеціалізується на редакційних та архітектурних проєктах.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-x-16 gap-y-8">
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-primary font-bold">НАВІГАЦІЯ</span>
+          <a href="#" onclick="navigate('editorial',null,event)" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all">Редакційне</a>
+          <a href="#" onclick="navigate('exhibitions',null,event)" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all">Виставки</a>
+          <a href="#" onclick="navigate('process',null,event)" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all">Процес</a>
+        </div>
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-primary font-bold">СОЦІАЛЬНІ МЕРЕЖІ</span>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Instagram</a>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Vimeo</a>
+        </div>
+      </div>
+    </div>
+    <div class="px-6 md:px-margin-desktop w-full max-w-container-max mx-auto mt-16 pt-8 border-t border-surface-container">
+      <div class="font-label-caps text-label-caps text-on-surface-variant">© 2024 СТУДІЯ ФОТОГРАФІЇ. УСІ ПРАВА ЗАХИЩЕНІ.</div>
+    </div>
+  </footer>
+</div>
+
+<!-- ============ PAGE: EXHIBITIONS ============ -->
+<div id="page-exhibitions" class="page">
+
+  <!-- Hero -->
+  <section class="relative pt-32 md:pt-0 md:h-[60vh] w-full flex flex-col justify-end pb-16 md:pb-20 overflow-hidden bg-primary">
+    <div class="absolute inset-0 z-0 opacity-30">
+      <img class="w-full h-full object-cover"
+        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcncLveBklO0CvmXGIBN2JU2enY3LX4r_fgt16rKsXiK8O520Z9sHAGU8b0xxOqqzvrzPj7ZBBlYzKRoqLvTYiY90ljoGBy8HgWI5uThWr-SExPwTv85p17husy6u4hLlo5zEA-MpiIeT1Y7bF9Vy_lFOzgcmOwANUzerrCI656X7cFWLkVnutPOseOjp0Nm2hNZ0nVFnmC6HO0GVGVei7hejNF8bvvGgWGpsDk9Ot3zJeysUZ7LAMLWRrA2i2TyKFpu5cssgRKRY" alt=""/>
+    </div>
+    <div class="relative z-10 px-6 md:px-margin-desktop w-full max-w-container-max mx-auto">
+      <span class="font-label-caps text-label-caps text-on-primary/60 block mb-4">ВИСТАВКИ ТА ПОДІЇ</span>
+      <h1 class="font-display-lg-mobile md:font-display-lg text-display-lg-mobile md:text-display-lg text-on-primary leading-none">Там, де робота<br/>зустрічає світ.</h1>
+    </div>
+  </section>
+
+  <!-- Current / Upcoming -->
+  <section class="px-6 md:px-margin-desktop max-w-container-max mx-auto py-16 md:py-24">
+    <div class="flex items-center gap-8 mb-14">
+      <span class="font-label-caps text-label-caps text-on-surface-variant">ПОТОЧНІ ТА МАЙБУТНІ</span>
+      <div class="flex-1 h-px bg-surface-variant"></div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-x-gutter gap-y-16">
+
+      <!-- Exhibition 1 — featured -->
+      <div class="md:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-gutter border border-tertiary-fixed p-6 md:p-12 bg-surface-container-low">
+        <div class="overflow-hidden">
+          <img class="w-full aspect-[4/3] object-cover image-transition hover:scale-105"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEY5w3l2sYaPyYD4hjQ39pqTnExz6z49-02XL0EKM_3xI7vk_EwAV76V51iMfxgXVKdOXKK6PcAyXR_YM7Y8iBUsNZWmicDdrscenlrSrd7SSMZwz26zRtnbbK8ktIMQhWiNuuc2b0qrKgr1WsIPxLePhQzzdumOnvvq3p2lExSddI3pZXudOKUnp_ddY6i8fjXA_wuUopHRh1uYm6MJzTMHeUsSsZe02taYyGPk9PyTXJ3pQuCibjLFrJ13EudK7NVb4CU-y4DCM" alt=""/>
+        </div>
+        <div class="flex flex-col justify-between pt-4 md:pt-0">
+          <div>
+            <div class="flex items-center gap-3 mb-6">
+              <span class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+              <span class="font-label-caps text-label-caps text-primary">ВІДКРИТО</span>
+            </div>
+            <h2 class="font-headline-lg text-headline-lg mb-4">Меридіан — Світло і Тінь</h2>
+            <p class="font-body-md text-body-md text-secondary mb-8">
+              Сольна виставка, що досліджує двоїстість архітектурного простору через кінематографічну фотографію з довгою витримкою. 34 оригінальні відбитки, лише для цього місця.
+            </p>
+            <div class="space-y-3">
+              <div class="flex gap-6">
+                <span class="font-label-caps text-label-caps text-on-surface-variant w-20">МІСЦЕ</span>
+                <span class="font-body-md text-body-md">Fotografiska Стокгольм</span>
+              </div>
+              <div class="flex gap-6">
+                <span class="font-label-caps text-label-caps text-on-surface-variant w-20">ДАТИ</span>
+                <span class="font-body-md text-body-md">15 Січ — 28 Бер 2025</span>
+              </div>
+              <div class="flex gap-6">
+                <span class="font-label-caps text-label-caps text-on-surface-variant w-20">МІСТО</span>
+                <span class="font-body-md text-body-md">Stockholm, Sweden</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-10">
+            <a href="#" onclick="navigate('contact',null,event)" class="btn-primary">Забронювати візит</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exhibition 2 -->
+      <div class="border border-tertiary-fixed p-6 bg-surface-container-low hover:border-outline transition-colors duration-300">
+        <div class="overflow-hidden mb-6">
+          <img class="w-full aspect-[3/2] object-cover image-transition hover:scale-105"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBO36E-8POi50I5CYWdrMbO3U1-WTxjblbqgOR0I_lU4njh4_Ifwi3KhIlej8QLMT9esVslIf5qjstZoRq9AL4f7Q0sCMEy_N-msq0bL9io8eLSX3YvuW8KUVhVprJJhG5GDJJD8qXL187fNThfPP0_a_M9AFufDDzR-ZiqV_qvIeXVF02nkORHeS5FLxRQd0Gd78iQVvXfxEXmSuDoppIqJHpPL8PWJQ4DEf9bPRqFqxFKV8ruMh2zn3T7mARQjrNtj5Kmj71UiXE" alt=""/>
+        </div>
+        <div class="flex items-center gap-3 mb-4">
+          <span class="inline-block w-2 h-2 rounded-full bg-outline"></span>
+          <span class="font-label-caps text-label-caps text-on-surface-variant">МАЙБУТНЄ</span>
+        </div>
+        <h3 class="font-headline-sm text-headline-sm mb-3">Форми тиші</h3>
+        <p class="font-body-md text-body-md text-secondary mb-6">Групова виставка п'яти скандинавських фотографів. Присвячена темі мінімалізму в повсякденних просторах.</p>
+        <div class="space-y-2 mb-8">
+          <div class="flex gap-6">
+            <span class="font-label-caps text-label-caps text-on-surface-variant w-20">МІСЦЕ</span>
+            <span class="font-body-md text-body-md">Louisiana Museum</span>
+          </div>
+          <div class="flex gap-6">
+            <span class="font-label-caps text-label-caps text-on-surface-variant w-20">ДАТИ</span>
+            <span class="font-body-md text-body-md">Квітень — Червень 2025</span>
+          </div>
+          <div class="flex gap-6">
+            <span class="font-label-caps text-label-caps text-on-surface-variant w-20">МІСТО</span>
+            <span class="font-body-md text-body-md">Humlebæk, Denmark</span>
+          </div>
+        </div>
+        <a href="#" onclick="navigate('contact',null,event)" class="btn-ghost">Дізнатись більше</a>
+      </div>
+
+      <!-- Exhibition 3 -->
+      <div class="border border-tertiary-fixed p-6 bg-surface-container-low hover:border-outline transition-colors duration-300">
+        <div class="overflow-hidden mb-6">
+          <img class="w-full aspect-[3/2] object-cover image-transition hover:scale-105"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuS7EN4icJqL0H0NEEVug3Ygy2sTnt3ZT7vD3e_m5xtUJxw2_zDbTL0vjeKzehkSq6lh_xa9M2nFYxKcjxOsJW86fCrAkZEg0k2_Gla8amk3p1xhyrE-ZLnFfP8R_1ccGZj24yEYTcpSDFXZ6m45TuWZQaNsB_V47saPVjoJvaLVanTHP25mlwn-1lTa_mIx2H3ed9rlwctHg0HkXK2VIilEYwadCGmUIXek15dSUXyfmCviPk7u-pM_zVlJ9bzDYQZPsPkvjzA_A" alt=""/>
+        </div>
+        <div class="flex items-center gap-3 mb-4">
+          <span class="inline-block w-2 h-2 rounded-full bg-outline"></span>
+          <span class="font-label-caps text-label-caps text-on-surface-variant">МАЙБУТНЄ</span>
+        </div>
+        <h3 class="font-headline-sm text-headline-sm mb-3">Тактильний Нью-Йорк</h3>
+        <p class="font-body-md text-body-md text-secondary mb-6">Камерна серія, знята виключно при природному освітленні в інтер'єрах Манхеттена. 18 хромогенних відбитків.</p>
+        <div class="space-y-2 mb-8">
+          <div class="flex gap-6">
+            <span class="font-label-caps text-label-caps text-on-surface-variant w-20">МІСЦЕ</span>
+            <span class="font-body-md text-body-md">Aperture Gallery</span>
+          </div>
+          <div class="flex gap-6">
+            <span class="font-label-caps text-label-caps text-on-surface-variant w-20">ДАТИ</span>
+            <span class="font-body-md text-body-md">Вересень 2025</span>
+          </div>
+          <div class="flex gap-6">
+            <span class="font-label-caps text-label-caps text-on-surface-variant w-20">МІСТО</span>
+            <span class="font-body-md text-body-md">New York, USA</span>
+          </div>
+        </div>
+        <a href="#" onclick="navigate('contact',null,event)" class="btn-ghost">Дізнатись більше</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Past Виставки -->
+  <section class="px-6 md:px-margin-desktop max-w-container-max mx-auto pb-16 md:pb-section-gap">
+    <div class="flex items-center gap-8 mb-14">
+      <span class="font-label-caps text-label-caps text-on-surface-variant">МИНУЛІ ВИСТАВКИ</span>
+      <div class="flex-1 h-px bg-surface-variant"></div>
+    </div>
+    <div class="flex flex-col divide-y divide-tertiary-fixed">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center py-8 gap-4 hover:bg-surface-container-low transition-colors px-2 -mx-2">
+        <div>
+          <h3 class="font-headline-sm text-headline-sm mb-1">Скандинавське світло — Групова виставка</h3>
+          <span class="font-body-md text-body-md text-secondary">Moderna Museet, Stockholm</span>
+        </div>
+        <div class="text-right">
+          <span class="font-label-caps text-label-caps text-on-surface-variant block">Жовт — Груд 2023</span>
+          <span class="font-label-caps text-label-caps text-on-surface-variant">Stockholm, Sweden</span>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center py-8 gap-4 hover:bg-surface-container-low transition-colors px-2 -mx-2">
+        <div>
+          <h3 class="font-headline-sm text-headline-sm mb-1">Між миттєвостями</h3>
+          <span class="font-body-md text-body-md text-secondary">Paris Photo, Grand Palais</span>
+        </div>
+        <div class="text-right">
+          <span class="font-label-caps text-label-caps text-on-surface-variant block">Листопад 2023</span>
+          <span class="font-label-caps text-label-caps text-on-surface-variant">Paris, France</span>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center py-8 gap-4 hover:bg-surface-container-low transition-colors px-2 -mx-2">
+        <div>
+          <h3 class="font-headline-sm text-headline-sm mb-1">Архітектурна тиша</h3>
+          <span class="font-body-md text-body-md text-secondary">Foam Museum, Amsterdam</span>
+        </div>
+        <div class="text-right">
+          <span class="font-label-caps text-label-caps text-on-surface-variant block">Бер — Трав 2023</span>
+          <span class="font-label-caps text-label-caps text-on-surface-variant">Amsterdam, Netherlands</span>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center py-8 gap-4 hover:bg-surface-container-low transition-colors px-2 -mx-2">
+        <div>
+          <h3 class="font-headline-sm text-headline-sm mb-1">Моноліт — Сольна виставка</h3>
+          <span class="font-body-md text-body-md text-secondary">Aperture Gallery, New York</span>
+        </div>
+        <div class="text-right">
+          <span class="font-label-caps text-label-caps text-on-surface-variant block">Вер — Жовт 2022</span>
+          <span class="font-label-caps text-label-caps text-on-surface-variant">New York, USA</span>
+        </div>
+      </div>
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center py-8 gap-4 hover:bg-surface-container-low transition-colors px-2 -mx-2">
+        <div>
+          <h3 class="font-headline-sm text-headline-sm mb-1">Дотик і Зерно — Групова виставка</h3>
+          <span class="font-body-md text-body-md text-secondary">C/O Berlin, Germany</span>
+        </div>
+        <div class="text-right">
+          <span class="font-label-caps text-label-caps text-on-surface-variant block">Січ — Лют 2022</span>
+          <span class="font-label-caps text-label-caps text-on-surface-variant">Berlin, Germany</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-background border-t border-tertiary-fixed w-full py-16 md:py-section-gap">
+    <div class="flex flex-col md:flex-row justify-between items-start px-6 md:px-margin-desktop w-full max-w-container-max mx-auto gap-8 md:gap-gutter">
+      <div class="flex flex-col gap-6">
+        <div class="font-headline-lg text-headline-lg text-primary">STUDIO</div>
+        <p class="font-label-caps text-label-caps text-on-surface-variant max-w-xs">Фотостудія з Копенгагену, що спеціалізується на редакційних та архітектурних проєктах.</p>
+      </div>
+      <div class="grid grid-cols-2 gap-x-16 gap-y-8">
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-primary font-bold">НАВІГАЦІЯ</span>
+          <a href="#" onclick="navigate('archive',null,event)" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all">Архів</a>
+          <a href="#" onclick="navigate('editorial',null,event)" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all">Редакційне</a>
+          <a href="#" onclick="navigate('process',null,event)" class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all">Процес</a>
+        </div>
+        <div class="flex flex-col gap-4">
+          <span class="font-label-caps text-label-caps text-primary font-bold">СОЦІАЛЬНІ МЕРЕЖІ</span>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Instagram</a>
+          <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-all" href="#">Vimeo</a>
+        </div>
+      </div>
+    </div>
+    <div class="px-6 md:px-margin-desktop w-full max-w-container-max mx-auto mt-16 pt-8 border-t border-surface-container">
+      <div class="font-label-caps text-label-caps text-on-surface-variant">© 2024 СТУДІЯ ФОТОГРАФІЇ. УСІ ПРАВА ЗАХИЩЕНІ.</div>
+    </div>
+  </footer>
+</div>
+
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+  let currentPage = 'home';
+
+  function navigate(page, el, event) {
+    if (event) event.preventDefault();
+    if (page === currentPage) return;
+
+    // Hide current
+    const prev = document.getElementById('page-' + currentPage);
+    if (prev) { prev.classList.remove('active', 'fade-in'); }
+
+    // Show new
+    const next = document.getElementById('page-' + page);
+    if (next) {
+      next.classList.add('active', 'fade-in');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    currentPage = page;
+    updateNavActive(page);
+    updateNav();
+  }
+
+  function updateNavActive(page) {
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active');
+      if (link.dataset.page === page) link.classList.add('active');
+    });
+  }
+
+  function toggleMobileMenu() {
+    const menu = document.getElementById('mobile-menu');
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  }
+
+  function filterАрхів(year, btn) {
+    document.querySelectorAll('#page-archive .cat-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.archive-year').forEach(section => {
+      if (year === 'all' || section.dataset.year === year) {
+        section.style.display = '';
+      } else {
+        section.style.display = 'none';
+      }
+    });
+  }
+
+  function filterGallery(cat, btn) {
+    // Update buttons
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active', 'text-primary'));
+    btn.classList.add('active', 'text-primary');
+
+    // Filter articles in both mobile and desktop galleries
+    document.querySelectorAll('.gallery-article').forEach(article => {
+      if (cat === 'all' || article.dataset.cat === cat) {
+        article.classList.remove('hidden');
+      } else {
+        article.classList.add('hidden');
+      }
+    });
+  }
+
+  // Nav scroll behavior
+  function updateNav() {
+    const nav = document.getElementById('main-nav');
+    const isHome = currentPage === 'home';
+    if (!isHome) {
+      nav.classList.add('nav-scrolled', 'nav-opaque');
+      nav.classList.remove('nav-transparent');
+    } else if (window.scrollY > 60) {
+      nav.classList.add('nav-scrolled');
+      nav.classList.remove('nav-opaque');
+    } else {
+      nav.classList.remove('nav-scrolled', 'nav-opaque');
+    }
+  }
+  window.addEventListener('scroll', updateNav);
+
+
+</script>
+</body>
+</html>
